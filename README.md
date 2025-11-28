@@ -1,59 +1,51 @@
 # Serie1Ag
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.8.
+Este proyecto es una aplicación web desarrollada con Angular, que interactúa con una API para su funcionamiento.
 
-## Development server
+## Requisitos Previos
 
-To start a local development server, run:
+Antes de iniciar el proyecto, asegúrate de tener instalados los siguientes elementos:
+
+- **Node.js y npm** (o yarn)
+- **Angular CLI**: `npm install -g @angular/cli`
+
+## Configuración y Ejecución del Proyecto
+
+Sigue estos pasos para levantar el proyecto en tu entorno local:
+
+**Nota:** La URL de la API puede ser configurada en los archivos `environment.ts` (para desarrollo) y `environment.prod.ts` (para producción).
+
+### 1. Levantar la API
+
+Es **imprescindible** que la API a la que se conecta esta aplicación esté corriendo y accesible. Asegúrate de seguir las instrucciones de la API para iniciarla.
+
+### 2. Instalar Dependencias
+
+Navega al directorio raíz del proyecto y ejecuta el siguiente comando para instalar todas las dependencias necesarias:
+
+```bash
+npm install
+```
+
+### 3. Iniciar la Aplicación Angular
+
+Una vez que las dependencias estén instaladas y la API esté funcionando, puedes iniciar la aplicación Angular con el siguiente comando:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Esto compilará la aplicación y la servirá en `http://localhost:4200/` (o un puerto similar). La aplicación se recargará automáticamente si realizas cambios en los archivos fuente.
 
-## Code scaffolding
+## Funcionalidades Principales
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Este proyecto incluye las siguientes funcionalidades clave:
 
-```bash
-ng generate component component-name
-```
+### Autenticación de Usuarios
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Registro**: Permite a nuevos usuarios crear una cuenta en el sistema.
+- **Inicio de Sesión**: Permite a los usuarios existentes acceder a la aplicación.
 
-```bash
-ng generate --help
-```
+### Validación de Autenticación por Token
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+La comunicación con la API está protegida mediante un sistema de autenticación basado en **tokens**. Después de un inicio de sesión exitoso, la aplicación recibe un token de la API, el cual se utiliza para autorizar las solicitudes subsiguientes a los endpoints protegidos de la API. Esto garantiza la seguridad y la integridad de los datos.
